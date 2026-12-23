@@ -1,72 +1,56 @@
 import 'package:flutter/material.dart';
 
-class AppTheme {
-  // light theme
+abstract final class AppTheme {
+  static const Color _primary = Colors.orangeAccent;
+
+  static final RoundedRectangleBorder _buttonShape = RoundedRectangleBorder(
+    borderRadius: BorderRadius.circular(8.0),
+  );
+
+  static final OutlinedButtonThemeData _outlinedButtonTheme =
+      OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          shape: _buttonShape,
+          side: const BorderSide(color: _primary),
+        ),
+      );
+
+  static final ElevatedButtonThemeData _elevatedButtonTheme =
+      ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          shape: _buttonShape,
+          backgroundColor: _primary,
+          foregroundColor: Colors.white,
+        ),
+      );
+
   static final ThemeData lightTheme = ThemeData(
-    useMaterial3: true,
     canvasColor: Colors.grey.shade50,
     colorScheme: ColorScheme.fromSeed(
-      brightness: Brightness.light,
-      seedColor: Colors.orangeAccent,
-      primary: Colors.orangeAccent,
+      seedColor: _primary,
+      primary: _primary,
       onPrimary: Colors.white,
       surface: Colors.white,
     ),
-
-    // app bar
-    appBarTheme: AppBarTheme(
-      backgroundColor: Colors.orangeAccent,
+    appBarTheme: const AppBarTheme(
+      backgroundColor: _primary,
       foregroundColor: Colors.black,
     ),
-
-    // outlined button
-    outlinedButtonTheme: OutlinedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8.0),
-          side: BorderSide(color: Colors.orangeAccent),
-        ),
-      ),
-    ),
-
-    // elevated button
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.0)),
-        backgroundColor: Colors.orangeAccent,
-        foregroundColor: Colors.white,
-      ),
-    ),
+    outlinedButtonTheme: _outlinedButtonTheme,
+    elevatedButtonTheme: _elevatedButtonTheme,
   );
 
-  // dark theme
   static final ThemeData darkTheme = ThemeData(
-    useMaterial3: true,
     canvasColor: Colors.black,
-    primaryColor: Colors.orangeAccent,
+    primaryColor: _primary,
     colorScheme: ColorScheme.fromSeed(
       brightness: Brightness.dark,
-      seedColor: Colors.orangeAccent,
-      primary: Colors.orangeAccent,
+      seedColor: _primary,
+      primary: _primary,
       onPrimary: Colors.white,
-      surface: Color(0xFF272727),
+      surface: const Color(0xFF272727),
     ),
-
-    // outlined button
-    outlinedButtonTheme: OutlinedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.0)),
-        side: BorderSide(color: Colors.orangeAccent),
-      ),
-    ),
-
-    // elevated button
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.0)),
-        backgroundColor: Colors.orangeAccent,
-        foregroundColor: Colors.white,
-      ),
-    ),
+    outlinedButtonTheme: _outlinedButtonTheme,
+    elevatedButtonTheme: _elevatedButtonTheme,
   );
 }

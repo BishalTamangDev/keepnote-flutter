@@ -4,6 +4,21 @@ KeepNote is a Flutter-based mobile application designed to create, manage, and t
 status of notes efficiently. The app provides a seamless note-taking experience with local data
 storage. This project primarily focuses on implementing Clean Architecture in Flutter.
 
+### Project Structure
+
+```
+lib/
+  main.dart                 # Entry point, creates the repository
+  app.dart                  # Root widget
+  config/                   # Routes and theme
+  core/                     # Constants, failures and utilities
+  shared/                   # Widgets and pages reusable by any feature
+  features/notes/
+    data/                   # SQLite data source, model, repository implementation
+    domain/                 # Entities, repository contract, use cases
+    presentation/           # Blocs, pages and widgets
+```
+
 ### Features
 
 | S.N. | Feature            | Packages  |
